@@ -7,15 +7,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f4f5f0;
       --card: #ffffff;
       --primary: #1b5e3a;
       --primary-hover: #14472c;
       --accent: #e8f3ed;
-      --text: #1c242b;
-      --muted: #5a6672;
-      --border: #dce2e8;
+      --text: #1e2420;
+      --muted: #5a665f;
+      --border: #dce2dd;
       --danger: #b42318;
+      --warn: #b54708;
+      --warn-bg: #fffaeb;
       --radius: 12px;
     }
 
@@ -32,17 +34,17 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .nav-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -57,27 +59,57 @@
     .brand-badge {
       background: var(--accent);
       color: var(--primary);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Knapper */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-ghost {
       background: transparent;
-      border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
+      border-color: var(--border);
     }
-    .btn-ghost:hover { background: var(--bg); color: var(--text); }
+    .btn-ghost:hover { background: #eef1ee; color: var(--text); }
+    .btn-danger {
+      background: #fef3f2;
+      color: var(--danger);
+      border-color: #fecdca;
+    }
+    .btn-danger:hover { background: #fee4e2; }
 
     /* Hovedindhold */
     main {
-      max-width: 960px;
-      margin: 24px auto 60px;
-      padding: 0 16px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
     }
 
     /* Hero-boks */
@@ -85,65 +117,136 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 26px;
       margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .hero h1 {
       margin: 0 0 10px;
       font-size: 1.65rem;
       line-height: 1.25;
-      color: var(--text);
     }
     .hero p {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--muted);
-      max-width: 720px;
+      max-width: 72ch;
     }
     .status-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
     }
     .stat-pill {
       background: var(--accent);
       color: var(--primary);
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
-    .btn-primary {
+
+    /* Styregruppe-panel */
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 26px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #f0f2ef;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
       background: var(--primary);
       color: #fff;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      border-color: var(--primary);
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    /* Filter-bjælke */
-    .filters {
+    .admin-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fcfdfc;
+    }
+    .admin-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .status-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .st-afventer { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; }
+    .st-godkendt { background: var(--accent); color: var(--primary); border: 1px solid #abefc6; }
+    .st-afvist { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; }
+    .private-box {
+      background: #f4f6f5;
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 10px 0;
+      color: var(--text);
+    }
+    .admin-controls {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) { .admin-controls { grid-template-columns: 1fr; } }
+    .admin-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Filterbjælke */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 18px;
     }
     .filter-btn {
       background: var(--card);
+      color: var(--muted);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.88rem;
-      cursor: pointer;
     }
     .filter-btn.active {
       background: var(--primary);
@@ -151,7 +254,7 @@
       border-color: var(--primary);
     }
 
-    /* Idé-kort */
+    /* Forslagskort */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -176,14 +279,14 @@
       color: var(--muted);
     }
     .cat-tag {
-      background: var(--bg);
+      background: #eef1ee;
+      color: var(--text);
       padding: 3px 9px;
       border-radius: 6px;
       font-weight: 600;
-      color: var(--text);
     }
     .card h3 {
-      margin: 6px 0 8px;
+      margin: 8px 0 6px;
       font-size: 1.12rem;
     }
     .card p {
@@ -192,31 +295,44 @@
       font-size: 0.94rem;
       white-space: pre-line;
     }
+    .admin-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--accent);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
     .card-footer {
       border-top: 1px solid var(--border);
       padding-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
+      gap: 8px;
     }
     .price-tag {
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--muted);
     }
     .like-btn {
       background: var(--accent);
       color: var(--primary);
-      border: 1px solid transparent;
+      border: 1px solid #c6e2d2;
       padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 999px;
+      font-size: 0.88rem;
     }
-    .like-btn:hover { border-color: var(--primary); }
-    .like-btn:disabled { opacity: 0.65; cursor: default; }
+    .like-btn:hover { background: #d6ecdf; }
+    .like-btn.liked {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-    .empty-state {
+    /* Tom-tilstand */
+    .empty-box {
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
@@ -225,45 +341,40 @@
       color: var(--muted);
     }
 
-    /* Modal (Indsend idé) */
+    /* Modal (pop-up) */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 30, 0.55);
+      background: rgba(20, 30, 24, 0.55);
       z-index: 50;
       padding: 16px;
       overflow-y: auto;
+      align-items: center;
+      justify-content: center;
     }
-    .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card);
       border-radius: var(--radius);
-      max-width: 560px;
+      max-width: 540px;
       width: 100%;
-      margin: 24px auto;
       padding: 24px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+      margin: auto;
     }
-    .modal-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .modal-header h2 { margin: 0; font-size: 1.3rem; }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
+    .modal-head h2 { margin: 0; font-size: 1.25rem; }
     .form-group { margin-bottom: 14px; }
     label {
       display: block;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 4px;
     }
     .hint {
@@ -272,36 +383,30 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
-    input[type="text"], input[type="number"], select, textarea {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.96rem;
       font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
     }
-    textarea { min-height: 100px; resize: vertical; }
+    textarea { min-height: 92px; resize: vertical; }
     .privacy-box {
-      background: #f8fafc;
+      background: #f8faf8;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
-      margin: 16px 0;
-      font-size: 0.86rem;
+      margin: 14px 0;
     }
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 10px;
-      font-weight: 500;
-    }
-    .checkbox-row input { margin-top: 4px; }
+    .privacy-box strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+    .privacy-box p { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
     .msg-box {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 8px;
+      font-size: 0.9rem;
       margin-bottom: 14px;
-      font-size: 0.92rem;
       display: none;
     }
     .msg-box.ok { display: block; background: var(--accent); color: var(--primary); border: 1px solid var(--primary); }
@@ -316,13 +421,63 @@
         <span>Ølholm Platform</span>
         <span class="brand-badge" id="unitBadge">Ølholm Bestemmer</span>
       </div>
-      <button class="btn-ghost" onclick="alert('Styregruppe-login kommer i næste byggeklods (Trin 1B).')">
-        Log ind (Styregruppe)
-      </button>
+      <div class="nav-actions" id="navActions">
+        <button class="btn-ghost" id="loginNavBtn" onclick="openLoginModal()">Log ind (Styregruppe)</button>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- Styregruppens kontrolpanel (vises kun når man er logget ind) -->
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-top">
+        <div>
+          <strong style="font-size:1.1rem; color:var(--primary);">Styregruppe-værktøj</strong>
+          <div style="font-size:0.84rem; color:var(--muted);" id="adminUserEmail"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-ghost btn-sm" onclick="refreshAll()">Opdater</button>
+          <button class="btn-ghost btn-sm" onclick="logoutAdmin()">Log ud</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="tabInboxBtn" onclick="switchAdminTab('inbox')">Indbakke &amp; Forslag</button>
+        <button class="tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">Rediger forside &amp; kategorier</button>
+      </div>
+
+      <!-- Fane 1: Indbakke -->
+      <div id="adminInboxView">
+        <div id="adminProposalsList">Indlæser indbakke...</div>
+      </div>
+
+      <!-- Fane 2: Rediger tekster og kategorier -->
+      <div id="adminSettingsView" style="display:none;">
+        <div id="settingsMsg" class="msg-box"></div>
+        <form onsubmit="saveSettings(event)">
+          <div class="form-group">
+            <label for="sHeroTitle">Overskrift på forsiden</label>
+            <input type="text" id="sHeroTitle" required />
+          </div>
+          <div class="form-group">
+            <label for="sHeroDesc">Velkomsttekst under overskriften</label>
+            <textarea id="sHeroDesc" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sDeadline">Pulje / frist-mærkat (pille nr. 2)</label>
+            <input type="text" id="sDeadline" required />
+          </div>
+          <div class="form-group">
+            <label for="sCategories">Kategorier (adskil med komma)</label>
+            <span class="hint">F.eks.: Børn &amp; Unge, Fællesskab, Natur &amp; Stier, Idræt &amp; Leg, Praktisk &amp; Byrum</span>
+            <input type="text" id="sCategories" required />
+          </div>
+          <button type="submit" class="btn-primary" id="saveSettingsBtn">Gem ændringer på forsiden</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Borger-forside -->
     <section class="hero">
       <h1 id="heroTitle">Ølholm Bestemmer – Hvad skal 75.000 kr. gå til?</h1>
       <p id="heroDesc">Indlæser oplysninger...</p>
@@ -330,22 +485,19 @@
         <span class="stat-pill" id="statCount">Godkendte forslag: 0</span>
         <span class="stat-pill" id="statDeadline">Pulje: 75.000 kr.</span>
       </div>
-      <button class="btn-primary" onclick="openModal()">
-        + Indsend din idé
-      </button>
+      <button class="btn-primary" onclick="openModal()">+ Indsend din idé</button>
     </section>
 
-    <div class="filters" id="filterBar"></div>
-
-    <div id="ideasContainer" class="grid"></div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="ideasContainer"></div>
   </main>
 
-  <!-- Formular-modal -->
-  <div class="modal-backdrop" id="ideaModal">
+  <!-- Pop-up formular: Borger indsender idé -->
+  <div class="modal-backdrop" id="ideaModal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
-      <div class="modal-header">
+      <div class="modal-head">
         <h2>Indsend din idé til Ølholm</h2>
-        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <button class="btn-ghost" onclick="closeModal()">✕</button>
       </div>
 
       <div id="formMessage" class="msg-box"></div>
@@ -358,14 +510,14 @@
         </div>
 
         <div class="form-group">
-          <label for="fKategori">Kategori (valgfrit) </label>
+          <label for="fKategori">Kategori (valgfrit)</label>
           <select id="fKategori"></select>
         </div>
 
         <div class="form-group">
           <label for="fBeskrivelse">Beskriv din idé *</label>
           <span class="hint">Hvad går idéen ud på, hvor i Ølholm skal den være, og hvem får glæde af den?</span>
-          <textarea id="fBeskrivelse" required minlength="10" maxlength="2000"></textarea>
+          <textarea id="fBeskrivelse" required minlength="10" maxlength="1500"></textarea>
         </div>
 
         <div class="form-group">
@@ -375,28 +527,23 @@
         </div>
 
         <div class="privacy-box">
-          <strong>Dine kontaktoplysninger (skjult på hjemmesiden)</strong><br />
-          Af hensyn til privatliv vises dit navn, din adresse og din kontaktinfo <em>aldrig</em> på forsiden. Kun styregruppen kan se dem.
+          <strong>Dine kontaktoplysninger (skjult på hjemmesiden)</strong>
+          <p>Af hensyn til privatliv vises dit navn, din adresse og din kontaktinfo <em>aldrig</em> på forsiden. Kun styregruppen kan se dem.</p>
 
-          <div class="form-group" style="margin-top:10px;">
+          <div class="form-group">
             <label for="fNavn">Dit fulde navn *</label>
             <input type="text" id="fNavn" required minlength="2" />
           </div>
 
           <div class="form-group">
             <label for="fAdresse">Din adresse i Ølholm *</label>
-            <input type="text" id="fAdresse" required minlength="4" placeholder="Vejnavn og husnummer" />
+            <input type="text" id="fAdresse" required minlength="3" placeholder="Vejnavn og husnummer" />
           </div>
 
-          <div class="form-group" style="margin-bottom:4px;">
+          <div class="form-group" style="margin-bottom:0;">
             <label for="fKontakt">Telefonnummer eller e-mail *</label>
-            <input type="text" id="fKontakt" required minlength="5" placeholder="Så styregruppen kan kontakte dig" />
+            <input type="text" id="fKontakt" required minlength="5" />
           </div>
-
-          <label class="checkbox-row">
-            <input type="checkbox" id="fSamtykke" required />
-            <span>Jeg accepterer, at styregruppen gemmer mine kontaktoplysninger til brug for Ølholm Bestemmer.</span>
-          </label>
         </div>
 
         <button type="submit" class="btn-primary" id="submitBtn" style="width:100%; justify-content:center;">
@@ -406,20 +553,128 @@
     </div>
   </div>
 
+  <!-- Pop-up: Styregruppe Login -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h2>Log ind (Styregruppe)</h2>
+        <button class="btn-ghost" onclick="closeLoginModal()">✕</button>
+      </div>
+      <div id="loginMsg" class="msg-box"></div>
+      <form onsubmit="loginAdmin(event)">
+        <div class="form-group">
+          <label for="lEmail">E-mail</label>
+          <input type="email" id="lEmail" required placeholder="oelholm-platform@proton.me" />
+        </div>
+        <div class="form-group">
+          <label for="lPass">Adgangskode</label>
+          <input type="password" id="lPass" required />
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn" style="width:100%; justify-content:center;">
+          Log ind
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
     // Forbindelse til Ølholms EU-database i Supabase
     const SUPABASE_URL = "https://xedkxzztomwbkwbmmlun.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhlZGt4enp0b213Ymt3Ym1tbHVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzU0MjksImV4cCI6MjExMTU1MTQyOX0.tyLyssVpoim0nQxp7ghYKEkPU69MtnT2iIX8PPmqJWM";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhlZGt4enp0b213Ymt3Ym1tbHVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4MTUzMzMsImV4cCI6MjA5MDM5MTMzM30.oXBMyMFzZ5lsIn11216fnhl38F4empMb22J9eCYmw1tM";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let allIdeas = [];
+    let currentCategories = ["Børn & Unge", "Fællesskab", "Natur & Stier", "Idræt & Leg", "Praktisk & Byrum"];
     let selectedCategory = "Alle";
+    let currentUser = null;
 
     async function init() {
+      await checkSession();
       await loadSettings();
       await loadIdeas();
+      if (currentUser) {
+        await loadAdminProposals();
+      }
     }
 
+    async function refreshAll() {
+      await loadSettings();
+      await loadIdeas();
+      if (currentUser) {
+        await loadAdminProposals();
+      }
+    }
+
+    // --- AUTH / STYREGRUPPE ---
+    async function checkSession() {
+      const { data } = await db.auth.getSession();
+      currentUser = data?.session?.user || null;
+      updateAdminUI();
+    }
+
+    function updateAdminUI() {
+      const panel = document.getElementById("adminPanel");
+      const navActions = document.getElementById("navActions");
+      if (currentUser) {
+        panel.classList.add("open");
+        document.getElementById("adminUserEmail").textContent = "Logget ind som: " + currentUser.email;
+        navActions.innerHTML = `<button class="btn-ghost btn-sm" onclick="logoutAdmin()">Log ud (${escapeHtml(currentUser.email)})</button>`;
+      } else {
+        panel.classList.remove("open");
+        navActions.innerHTML = `<button class="btn-ghost" onclick="openLoginModal()">Log ind (Styregruppe)</button>`;
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginMsg").className = "msg-box";
+      document.getElementById("loginModal").classList.add("open");
+    }
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    async function loginAdmin(event) {
+      event.preventDefault();
+      const btn = document.getElementById("loginSubmitBtn");
+      const msg = document.getElementById("loginMsg");
+      btn.disabled = true;
+      btn.textContent = "Logger ind...";
+      msg.className = "msg-box";
+
+      const email = document.getElementById("lEmail").value.trim();
+      const password = document.getElementById("lPass").value;
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = "Log ind";
+
+      if (error) {
+        msg.textContent = "Forkert e-mail eller adgangskode (" + error.message + ")";
+        msg.className = "msg-box err";
+        return;
+      }
+
+      currentUser = data.user;
+      closeLoginModal();
+      updateAdminUI();
+      await loadAdminProposals();
+    }
+
+    async function logoutAdmin() {
+      await db.auth.signOut();
+      currentUser = null;
+      updateAdminUI();
+    }
+
+    function switchAdminTab(tab) {
+      const isInbox = tab === "inbox";
+      document.getElementById("adminInboxView").style.display = isInbox ? "block" : "none";
+      document.getElementById("adminSettingsView").style.display = isInbox ? "none" : "block";
+      document.getElementById("tabInboxBtn").classList.toggle("active", isInbox);
+      document.getElementById("tabSettingsBtn").classList.toggle("active", !isInbox);
+    }
+
+    // --- INDSTILLINGER / FORSIDE ---
     async function loadSettings() {
       const { data, error } = await db
         .from("platform_settings")
@@ -433,28 +688,73 @@
         document.getElementById("heroDesc").textContent = data.hero_beskrivelse;
         document.getElementById("statDeadline").textContent = data.deadline_tekst;
 
-        const cats = Array.isArray(data.kategorier) ? data.kategorier : [];
-        renderFilters(cats);
-        renderCategorySelect(cats);
+        // Udfyld også admin-redigeringsfelterne
+        document.getElementById("sHeroTitle").value = data.hero_overskrift || "";
+        document.getElementById("sHeroDesc").value = data.hero_beskrivelse || "";
+        document.getElementById("sDeadline").value = data.deadline_tekst || "";
+
+        const cats = Array.isArray(data.kategorier) ? data.kategorier : JSON.parse(data.kategorier || "[]");
+        if (cats.length) currentCategories = cats;
+        document.getElementById("sCategories").value = currentCategories.join(", ");
+        renderFilters(currentCategories);
+        renderCategorySelect(currentCategories);
       } else if (error) {
         console.error("Fejl ved hentning af indstillinger:", error);
       }
+    }
+
+    async function saveSettings(event) {
+      event.preventDefault();
+      const btn = document.getElementById("saveSettingsBtn");
+      const msg = document.getElementById("settingsMsg");
+      btn.disabled = true;
+      btn.textContent = "Gemmer...";
+      msg.className = "msg-box";
+
+      const cats = document.getElementById("sCategories").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const { error } = await db
+        .from("platform_settings")
+        .update({
+          hero_overskrift: document.getElementById("sHeroTitle").value.trim(),
+          hero_beskrivelse: document.getElementById("sHeroDesc").value.trim(),
+          deadline_tekst: document.getElementById("sDeadline").value.trim(),
+          kategorier: cats
+        })
+        .eq("id", "tagdel_2026");
+
+      btn.disabled = false;
+      btn.textContent = "Gem ændringer på forsiden";
+
+      if (error) {
+        msg.textContent = "Kunne ikke gemme: " + error.message;
+        msg.className = "msg-box err";
+        return;
+      }
+
+      msg.textContent = "Forsiden og kategorierne er opdateret!";
+      msg.className = "msg-box ok";
+      await refreshAll();
     }
 
     function renderFilters(cats) {
       const bar = document.getElementById("filterBar");
       const list = ["Alle", ...cats];
       bar.innerHTML = list.map(cat => `
-        <button class="filter-btn ${cat === selectedCategory ? "active" : ""}"
+        <button class="filter-btn ${cat === selectedCategory ? 'active' : ''}"
                 onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
-          ${cat}
+          ${escapeHtml(cat)}
         </button>
       `).join("");
     }
 
     function renderCategorySelect(cats) {
       const sel = document.getElementById("fKategori");
-      sel.innerHTML = `<option value="Ikke kategoriseret">Vælg kategori (valgfrit)</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      sel.innerHTML = `<option value="Ikke kategoriseret">Vælg kategori (valgfrit)</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
     }
 
     function selectCategory(cat) {
@@ -465,16 +765,17 @@
       renderIdeas();
     }
 
+    // --- OFFENTLIGE FORSLAG (BORGER-FORSIDE) ---
     async function loadIdeas() {
+      const container = document.getElementById("ideasContainer");
       const { data, error } = await db
         .from("offentlige_forslag")
         .select("*")
-        .order("oprettet_tid", { ascending: false });
+        .order("likes", { ascending: false })
+        .order("oprettet_dato", { ascending: false });
 
       if (error) {
-        console.error("Fejl ved hentning af forslag:", error);
-        document.getElementById("ideasContainer").innerHTML =
-          `<div class="empty-state">Kunne ikke hente forslag lige nu. Prøv at genindlæse siden.</div>`;
+        container.innerHTML = `<div class="empty-box">Kunne ikke hente forslag lige nu. Prøv at genindlæse siden.</div>`;
         return;
       }
 
@@ -487,89 +788,91 @@
       const container = document.getElementById("ideasContainer");
       const filtered = selectedCategory === "Alle"
         ? allIdeas
-        : allIdeas.filter(i => i.kategori === selectedCategory);
+        : allIdeas.filter(item => item.kategori === selectedCategory);
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         container.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <strong>Ingen godkendte forslag i denne kategori endnu.</strong><br />
-            Vær den første til at sende en god idé ind til Ølholm!
+          <div class="empty-box">
+            <strong>Ingen godkendte forslag i denne visning endnu.</strong><br/>
+            Har du en idé til Ølholm? Tryk på <em>"+ Indsend din idé"</em> ovenfor.
           </div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        const likedKey = `oelholm_liked_${item.id}`;
-        const alreadyLiked = localStorage.getItem(likedKey) === "1";
-        const prisTekst = item.forventet_pris
-          ? `Ca. ${Number(item.forventet_pris).toLocaleString("da-DK")} kr.`
-          : "Pris ikke angivet";
+      const likedIds = JSON.parse(localStorage.getItem("oelholm_likes") || "[]");
+
+      container.innerHTML = `<div class="grid">` + filtered.map(idea => {
+        const isLiked = likedIds.includes(idea.id);
+        const dateStr = new Date(idea.oprettet_dato).toLocaleDateString("da-DK", { day: "numeric", month: "short" });
+        const priceHtml = idea.forventet_pris ? `Ca. ${Number(idea.forventet_pris).toLocaleString("da-DK")} kr.` : "Pris ej oplyst";
+        const noteHtml = idea.styregruppe_kommentar
+          ? `<div class="admin-note"><strong>Styregruppen:</strong> ${escapeHtml(idea.styregruppe_kommentar)}</div>`
+          : "";
 
         return `
           <article class="card">
             <div>
               <div class="card-meta">
-                <span>#${String(item.id).padStart(3, "0")}</span>
-                <span class="cat-tag">${escapeHtml(item.kategori)}</span>
+                <span class="cat-tag">${escapeHtml(idea.kategori || "Ikke kategoriseret")}</span>
+                <span>${dateStr}</span>
               </div>
-              <h3>${escapeHtml(item.titel)}</h3>
-              <p>${escapeHtml(item.beskrivelse)}</p>
+              <h3>${escapeHtml(idea.titel)}</h3>
+              <p>${escapeHtml(idea.beskrivelse)}</p>
+              ${noteHtml}
             </div>
             <div class="card-footer">
-              <span class="price-tag">${prisTekst}</span>
-              <button class="like-btn" id="like-${item.id}" ${alreadyLiked ? "disabled" : ""}
-                      onclick="likeIdea(${item.id})">
-                👍 God idé (${item.likes_antal})
+              <span class="price-tag">${priceHtml}</span>
+              <button class="like-btn ${isLiked ? 'liked' : ''}" onclick="likeIdea(${idea.id}, this)">
+                👍 Opbakning (<span class="like-count">${idea.likes}</span>)
               </button>
             </div>
-          </article>`;
-      }).join("");
+          </article>
+        `;
+      }).join("") + `</div>`;
     }
 
-    async function likeIdea(id) {
-      const likedKey = `oelholm_liked_${id}`;
-      if (localStorage.getItem(likedKey) === "1") return;
+    async function likeIdea(id, btn) {
+      const likedIds = JSON.parse(localStorage.getItem("oelholm_likes") || "[]");
+      if (likedIds.includes(id)) return;
 
-      const btn = document.getElementById(`like-${id}`);
-      if (btn) btn.disabled = true;
-
+      btn.disabled = true;
       const { error } = await db.rpc("giv_like", { forslag_id: id });
       if (!error) {
-        localStorage.setItem(likedKey, "1");
-        const found = allIdeas.find(i => i.id === id);
-        if (found) found.likes_antal += 1;
-        renderIdeas();
-      } else if (btn) {
-        btn.disabled = false;
+        likedIds.push(id);
+        localStorage.setItem("oelholm_likes", JSON.stringify(likedIds));
+        btn.classList.add("liked");
+        const countEl = btn.querySelector(".like-count");
+        countEl.textContent = Number(countEl.textContent) + 1;
       }
+      btn.disabled = false;
     }
 
+    // --- INDSEND NYT FORSLAG ---
     function openModal() {
       document.getElementById("formMessage").className = "msg-box";
       document.getElementById("ideaModal").classList.add("open");
     }
-
     function closeModal() {
       document.getElementById("ideaModal").classList.remove("open");
     }
 
-    async function submitIdea(e) {
-      e.preventDefault();
+    async function submitIdea(event) {
+      event.preventDefault();
       const btn = document.getElementById("submitBtn");
       const msg = document.getElementById("formMessage");
       btn.disabled = true;
-      btn.textContent = "Sender...";
+      btn.textContent = "Sender forslag...";
+      msg.className = "msg-box";
 
-      const prisVal = document.getElementById("fPris").value.trim();
+      const prisRaw = document.getElementById("fPris").value.trim();
       const payload = {
         titel: document.getElementById("fTitel").value.trim(),
-        kategori: document.getElementById("fKategori").value,
+        kategori: document.getElementById("fKategori").value || "Ikke kategoriseret",
         beskrivelse: document.getElementById("fBeskrivelse").value.trim(),
-        forventet_pris: prisVal ? parseInt(prisVal, 10) : null,
-        indsenders_navn: document.getElementById("fNavn").value.trim(),
-        indsenders_adresse: document.getElementById("fAdresse").value.trim(),
-        indsenders_kontakt: document.getElementById("fKontakt").value.trim(),
-        samtykke_givet: document.getElementById("fSamtykke").checked
+        forventet_pris: prisRaw ? Number(prisRaw) : null,
+        indsender_navn: document.getElementById("fNavn").value.trim(),
+        indsender_adresse: document.getElementById("fAdresse").value.trim(),
+        indsender_kontakt: document.getElementById("fKontakt").value.trim()
       };
 
       const { error } = await db.from("tagdel_forslag").insert([payload]);
@@ -578,18 +881,116 @@
       btn.textContent = "Send forslag til styregruppen";
 
       if (error) {
-        msg.className = "msg-box err";
         msg.textContent = "Noget gik galt ved indsendelsen: " + error.message;
+        msg.className = "msg-box err";
         return;
       }
 
       document.getElementById("ideaForm").reset();
-      msg.className = "msg-box ok";
       msg.textContent = "Tak for din idé! Den er nu modtaget hos styregruppen og vises på forsiden, så snart den er godkendt.";
+      msg.className = "msg-box ok";
+      if (currentUser) await loadAdminProposals();
+    }
+
+    // --- STYREGRUPPENS INDBAKKE & MODERATION ---
+    async function loadAdminProposals() {
+      const box = document.getElementById("adminProposalsList");
+      const { data, error } = await db
+        .from("tagdel_forslag")
+        .select("*")
+        .order("oprettet_dato", { ascending: false });
+
+      if (error) {
+        box.innerHTML = `<div class="msg-box err">Kunne ikke hente indbakken: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      if (!data || !data.length) {
+        box.innerHTML = `<div class="empty-box">Ingen forslag i databasen endnu.</div>`;
+        return;
+      }
+
+      const catOptions = ["Ikke kategoriseret", ...currentCategories];
+
+      box.innerHTML = data.map(p => {
+        const statusClass = p.status === "godkendt" ? "st-godkendt" : (p.status === "afvist" ? "st-afvist" : "st-afventer");
+        const priceTxt = p.forventet_pris ? `${Number(p.forventet_pris).toLocaleString("da-DK")} kr.` : "Ikke oplyst";
+        const dateTxt = new Date(p.oprettet_dato).toLocaleString("da-DK", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+        return `
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <span class="status-badge ${statusClass}">${escapeHtml(p.status)}</span>
+                <strong style="font-size:1.05rem; margin-left:6px;">${escapeHtml(p.titel)}</strong>
+              </div>
+              <span style="font-size:0.82rem; color:var(--muted);">#${p.id} · ${dateTxt} · Pris: ${priceTxt}</span>
+            </div>
+
+            <p style="margin:6px 0; white-space:pre-line; font-size:0.93rem;">${escapeHtml(p.beskrivelse)}</p>
+
+            <div class="private-box">
+              <strong>Afsender (kun synlig for styregruppen):</strong>
+              ${escapeHtml(p.indsender_navn)} · ${escapeHtml(p.indsender_adresse)} · Kontakt: ${escapeHtml(p.indsender_kontakt)}
+            </div>
+
+            <div class="admin-controls">
+              <div>
+                <label style="font-size:0.82rem;">Kategori</label>
+                <select id="admCat_${p.id}">
+                  ${catOptions.map(c => `<option value="${escapeHtml(c)}" ${p.kategori === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.82rem;">Offentlig kommentar fra styregruppen (valgfri)</label>
+                <input type="text" id="admNote_${p.id}" value="${escapeHtml(p.styregruppe_kommentar || "")}" placeholder="F.eks. Godkendt – vi indhenter tilbud" />
+              </div>
+            </div>
+
+            <div class="admin-btns">
+              <button class="btn-primary btn-sm" onclick="moderateProposal(${p.id}, 'godkendt')">✓ Godkend &amp; vis på forside</button>
+              <button class="btn-ghost btn-sm" onclick="moderateProposal(${p.id}, 'afventer')">Sæt på pause (afventer)</button>
+              <button class="btn-ghost btn-sm" onclick="moderateProposal(${p.id}, 'afvist')">Afvis (skjul)</button>
+              <button class="btn-danger btn-sm" onclick="deleteProposal(${p.id})">Slet permanent</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function moderateProposal(id, newStatus) {
+      const cat = document.getElementById(`admCat_${id}`).value;
+      const note = document.getElementById(`admNote_${id}`).value.trim();
+
+      const { error } = await db
+        .from("tagdel_forslag")
+        .update({
+          status: newStatus,
+          kategori: cat,
+          styregruppe_kommentar: note || null
+        })
+        .eq("id", id);
+
+      if (error) {
+        alert("Fejl ved opdatering: " + error.message);
+        return;
+      }
+
+      await refreshAll();
+    }
+
+    async function deleteProposal(id) {
+      if (!confirm("Er du sikker på, at du vil slette dette forslag permanent (f.eks. et testforslag)?")) return;
+      const { error } = await db.from("tagdel_forslag").delete().eq("id", id);
+      if (error) {
+        alert("Kunne ikke slette: " + error.message);
+        return;
+      }
+      await refreshAll();
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
